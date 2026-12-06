@@ -13,7 +13,8 @@ jobs:
   # Typecheck (pnpm check), unit test, build; E2E rieng: build FE, D1 local moi,
   # `wrangler dev --local` (khong can token Cloudflare).
   check:
-    uses: nguyenhuy158/kit/.github/workflows/check.yml@v0.6.4
+    uses: nguyenhuy158/kit/.github/workflows/check.yml@ci/cached-chromium
     with:
+      run-lint: false
       run-test: true
       run-e2e: true
