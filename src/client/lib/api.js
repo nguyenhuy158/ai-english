@@ -3,7 +3,14 @@
  * Auth is cookie-based (httpOnly auth_token) -> every call needs credentials:'include'.
  */
 
+import { identifyUser, resetUser } from "@huyab/analytics";
+
 const UNAUTHORIZED = Symbol("unauthorized");
+
+function identifyFromMe(data) {
+  if (data?.user) void identifyUser(data.user);
+  return data;
+}
 
 async function request(path, options = {}) {
   const res = await fetch(path, {
@@ -29,8 +36,9 @@ export function isUnauthorized(err) {
 }
 
 export const api = {
-  me: () => request("/api/auth/me"),
+  me: () => request("/api/auth/me").then(identifyFromMe),
   logout: () => {
+    void resetUser();
     window.location.href = "/api/auth/logout";
   },
   loginWithGoogle: () => {
