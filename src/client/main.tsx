@@ -7,12 +7,15 @@ import { LanguageProvider } from "./i18n/LanguageProvider";
 import { ToastProvider } from "./ui/Toast";
 import { Toaster } from "sonner";
 import "./main.css";
+import { initAnalytics } from "@huyab/analytics";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });
 }
+
+void initAnalytics();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
